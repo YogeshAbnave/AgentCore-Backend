@@ -30,17 +30,22 @@ DATA_PATH = Path(__file__).parent.parent / "data" / "runbooks_data"
 # API Key for authentication
 CREDENTIAL_PROVIDER_NAME = "sre-agent-api-key-credential-provider"
 
-# Retrieve API key from credential provider at startup
-try:
-    EXPECTED_API_KEY = retrieve_api_key(CREDENTIAL_PROVIDER_NAME)
-    if not EXPECTED_API_KEY:
-        logging.error("Failed to retrieve API key from credential provider")
-        raise RuntimeError(
-            "Cannot start server without valid API key from credential provider"
-        )
-except Exception as e:
-    logging.error(f"Error retrieving API key: {e}")
-    raise RuntimeError(f"Cannot start server: {e}") from e
+# For local development, use a simple API key instead of AWS credential provider
+EXPECTED_API_KEY = "demo-api-key-12345"
+
+# Uncomment below for production with AWS credential provider
+# try:
+#     EXPECTED_API_KEY = retrieve_api_key(CREDENTIAL_PROVIDER_NAME)
+#     if not EXPECTED_API_KEY:
+#         logging.error("Failed to retrieve API key from credential provider")
+#         raise RuntimeError(
+#             "Cannot start server without valid API key from credential provider"
+#         )
+# except Exception as e:
+#     logging.error(f"Error retrieving API key: {e}")
+#     raise RuntimeError(f"Cannot start server: {e}") from e
+
+logging.info(f"Using demo API key for local development: {EXPECTED_API_KEY}")
 
 
 def _validate_api_key(x_api_key: str = Header(None, alias="X-API-Key")):

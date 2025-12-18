@@ -124,3 +124,23 @@ The backend uses realistic data scenarios including:
 - Common troubleshooting procedures
 
 This provides a comprehensive testing environment for the SRE Agent system.
+
+
+
+
+# First, install pip if you don't have it
+sudo apt update
+sudo apt install -y python3-pip python3-venv
+
+# Option 1: Install directly with pip (global)
+pip3 install fastapi uvicorn[standard] pydantic python-multipart
+
+# Option 2: Create and use a virtual environment (recommended)
+cd ~/AgentCore-Backend
+python3 -m venv venv
+source venv/bin/activate
+pip install fastapi uvicorn[standard] pydantic python-multipart
+
+# Then run your servers
+cd servers
+python3 run_all_servers.py
